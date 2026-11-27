@@ -1,14 +1,13 @@
 #include <stdio.h>
 #include <stddef.h>
-#include <stdlib.h>
 #include "matrixfunc.h"
-
+#define mat[MAX*MAX]
 int main(void){
     int filled = 0;
     int ch;
     int t1;
     int t2;
-    int *matptr = NULL; // Указатель на начало матрицы в памяти
+    int *matptr = NULL; 
     size_t rows = 0;// Количество строк
     size_t cols = 0;// Количество cтолбцов
     char choice;
@@ -42,7 +41,7 @@ while(1){
             while ((ch = getchar()) != '\n' && ch != EOF);
             break;
         }
-        if (t1 <= 0 || t1 > 1000 || t2 <= 0 || t2 > 1000){
+        if (t1 <= 0 || t1 > MAX|| t2 <= 0 || t2 > MAX){
         printf("Ошибка, размер должен быть от 1 до 1000\n");
         break;
         }
@@ -50,12 +49,7 @@ while(1){
         rows = (size_t)t1;
         cols = (size_t)t2;
 
-        if (matptr != NULL){
-            free(matptr); 
-            matptr = NULL; }
-
-        matptr = (int*)malloc(rows * cols * sizeof(int));
-
+        matptr = int mat[100][100];
 
         if(matptr == NULL){
             rows = 0;
@@ -78,7 +72,7 @@ while(1){
                     scanf("%d", matptr + i*cols + j);
             }
         }
-            filled = 1;
+            filled = 1; //запис ли чис в пам
             printf("Матрица заполнена\n");
         break;
         
@@ -119,7 +113,7 @@ while(1){
         if (matptr == NULL){
             break;
     }
-        printf("Введите k и m (индексы строк): ");
+        printf("Введите k и m: ");
         if (scanf("%d %d", &k, &m) != 2){
             printf("Ошибка ввода\n");
             while ((ch = getchar()) != '\n' && ch != EOF);
@@ -128,7 +122,6 @@ while(1){
         printf("Сумма: %d\n", f_summa_strok_v_diapozone(matptr, rows, cols, k, m));
         break;
 }
-
     case 'g':
     if(result == EOF){
     free(matptr);
