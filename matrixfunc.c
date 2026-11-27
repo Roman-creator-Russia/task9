@@ -53,5 +53,5 @@ int f_summa_strok_v_diapozone(int *matptr, size_t rows, size_t cols, int k, int 
             sum += *(matptr + i*cols + j);
         }
     }
-    
+    return sum;
 }
